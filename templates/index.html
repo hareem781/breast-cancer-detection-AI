@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Cancer Detection System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cancer prediction using histopathology images.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='fyp1.css') }}">
+</head>
+<body>
+    
+
+    <div class="inner">
+        <h1>Cancer Detection System</h1>
+
+        <!-- Flask form -->
+        <form action="/predict" method="post" enctype="multipart/form-data">
+           
+
+            <div class="input-section">
+                <input type="file" name="image" accept="image/jpeg, image/png" required>
+            </div>
+
+            <div>
+                <button type="submit" class="button">Submit Image</button>
+            </div>
+        </form>
+
+        <!-- Prediction result -->
+        <div style="margin-top: 20px; font-size: 20px; font-weight: bold; color: #198754;">
+            {{ prediction_text }}
+        </div>
+
+        <!-- Display uploaded image -->
+       {% if image_url %}
+<div style="margin-top: 20px; text-align: center;">
+    <p style="font-weight: bold; font-size: 22px; color: #333;">Uploaded Image:</p>
+    <img src="{{ image_url }}" alt="Uploaded Image"
+         style="width: 200px; height: 200px; 
+                border: 2px solid #198754; border-radius: 12px; 
+                box-shadow: 0 4px 15px rgba(25, 135, 84, 0.4);">
+</div>
+{% endif %}
+    </div>
+</body>
+</html>
